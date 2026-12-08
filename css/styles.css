@@ -1,4 +1,4 @@
-/* Portfolio of Your Name — bold editorial style.
+/* Portfolio of Shaban Aftab — bold editorial style.
    Paper background, ink borders, hard offset shadows, one loud accent. */
 
 :root {
@@ -843,5 +843,133 @@ textarea.invalid {
   .about-photo,
   .skill-tiles li {
     transition: none;
+  }
+}
+
+/* ---------- project filter ---------- */
+
+.filter-bar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+}
+
+.filter-chip {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.filter-chip:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.filter-chip.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+
+.card[hidden] {
+  display: none;
+}
+
+/* ---------- project preview + lightbox ---------- */
+
+.shot {
+  margin: 1rem 0 0;
+}
+
+.shot-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: none;
+  cursor: zoom-in;
+  box-shadow: 4px 4px 0 rgba(23, 19, 14, 0.18);
+}
+
+.shot-trigger:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(23, 19, 14, 0.25);
+}
+
+.shot-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(23, 19, 14, 0.85);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-panel {
+  margin: 0;
+  max-width: min(760px, 100%);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--accent);
+  padding: 0.8rem;
+}
+
+.lightbox-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+}
+
+.lightbox-panel figcaption {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding-top: 0.55rem;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.1rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-chip:hover,
+  .shot-trigger:hover {
+    transform: none;
   }
 }

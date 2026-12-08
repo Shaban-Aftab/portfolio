@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Preview of The Potted Leaf stock list">
+  <rect width="400" height="225" fill="#f6f1e7"/>
+  <rect x="14" y="14" width="372" height="197" fill="#fffdf8" stroke="#17130e" stroke-width="3"/>
+  <rect x="14" y="14" width="372" height="30" fill="#17130e"/>
+  <circle cx="32" cy="29" r="5" fill="#f4502a"/>
+  <circle cx="48" cy="29" r="5" fill="#ffd23f"/>
+  <circle cx="64" cy="29" r="5" fill="#2742f5"/>
+  <text x="200" y="34" font-family="Menlo, Consolas, monospace" font-size="12" fill="#f6f1e7" text-anchor="middle">potted-leaf.cs</text>
+  <text x="32" y="72" font-family="Menlo, Consolas, monospace" font-size="12" fill="#17130e">NAME              PRICE   STOCK</text>
+  <line x1="32" y1="80" x2="368" y2="80" stroke="#17130e" stroke-width="1"/>
+  <text x="32" y="102" font-family="Menlo, Consolas, monospace" font-size="12" fill="#17130e">Monstera          34.50       7</text>
+  <text x="32" y="124" font-family="Menlo, Consolas, monospace" font-size="12" fill="#17130e">Snake Plant       18.00      12</text>
+  <text x="32" y="146" font-family="Menlo, Consolas, monospace" font-size="12" fill="#17130e">Golden Pothos     14.25       3</text>
+  <rect x="26" y="156" width="348" height="20" fill="#f4502a" opacity="0.15"/>
+  <text x="32" y="170" font-family="Menlo, Consolas, monospace" font-size="12" fill="#f4502a" font-weight="bold">Fiddle Leaf Fig   45.00       2  REORDER</text>
+  <text x="32" y="198" font-family="Menlo, Consolas, monospace" font-size="12" fill="#17130e">Total stock value: 771.25</text>
+</svg>

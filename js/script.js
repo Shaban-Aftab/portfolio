@@ -1,5 +1,6 @@
-// Portfolio interactivity: mobile menu, typing line, reveal-on-scroll,
-// project detail toggles, copy-email button and contact form validation.
+// Portfolio interactivity: mobile menu, smooth in-page scrolling, typing
+// line, reveal-on-scroll, project filter, lightbox preview, project detail
+// toggles, copy-email button and live contact form validation.
 
 // Tells the CSS that JavaScript is running — the reveal styles only hide
 // content when this class is present, so the page still works without JS.
@@ -11,30 +12,64 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const navToggle = document.querySelector('.nav-toggle');
 const nav = document.getElementById('site-nav');
 
+function toggleMenu() {
+  const open = nav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  return open;
+}
+
+function closeMenu() {
+  nav.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.setAttribute('aria-label', 'Open menu');
+}
+
 if (navToggle && nav) {
-  navToggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  });
+  navToggle.addEventListener('click', toggleMenu);
 
   nav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Open menu');
-    });
+    link.addEventListener('click', closeMenu);
   });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && nav.classList.contains('open')) {
-      nav.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Open menu');
+      closeMenu();
       navToggle.focus();
     }
   });
 }
+
+// ---------- smooth scrolling for in-page links ----------
+// Every link that points at a section of this page glides there
+// instead of jumping, unless the visitor asked for less motion.
+const inPageLinks = document.querySelectorAll('a[href^="#"]');
+
+inPageLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    const targetId = link.getAttribute('href').slice(1);
+    const target = targetId === '' ? null : document.getElementById(targetId);
+
+    if (!target) {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (prefersReducedMotion) {
+      target.scrollIntoView();
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    history.replaceState(null, '', '#' + targetId);
+    target.focus({ preventScroll: true });
+
+    if (nav && nav.classList.contains('open')) {
+      closeMenu();
+    }
+  });
+});
 
 // ---------- typing line in the hero ----------
 const roles = [
@@ -119,6 +154,70 @@ document.querySelectorAll('.card-more').forEach((button) => {
   });
 });
 
+// ---------- project filter ----------
+const filterChips = document.querySelectorAll('.filter-chip');
+const projectCards = document.querySelectorAll('.card[data-category]');
+
+function filterProjects(category) {
+  projectCards.forEach((card) => {
+    card.hidden = category !== 'all' && card.dataset.category !== category;
+  });
+
+  filterChips.forEach((chip) => {
+    const active = chip.dataset.filter === category;
+    chip.classList.toggle('is-active', active);
+    chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+filterChips.forEach((chip) => {
+  chip.addEventListener('click', () => filterProjects(chip.dataset.filter));
+});
+
+// ---------- lightbox for project images ----------
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+let lastFocusedTrigger = null;
+
+function openLightbox(trigger) {
+  const innerImage = trigger.querySelector('img');
+  lastFocusedTrigger = trigger;
+  lightboxImg.src = trigger.dataset.full;
+  lightboxImg.alt = innerImage ? innerImage.alt : '';
+  lightboxCaption.textContent = trigger.dataset.caption;
+  lightbox.hidden = false;
+  lightboxClose.focus();
+}
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  if (lastFocusedTrigger) {
+    lastFocusedTrigger.focus();
+  }
+}
+
+document.querySelectorAll('.shot-trigger').forEach((trigger) => {
+  trigger.addEventListener('click', () => openLightbox(trigger));
+});
+
+if (lightbox) {
+  lightboxClose.addEventListener('click', closeLightbox);
+
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !lightbox.hidden) {
+      closeLightbox();
+    }
+  });
+}
+
 // ---------- copy email button ----------
 const EMAIL = 'shabanaftab01@gmail.com';
 const copyButton = document.getElementById('copy-email');
@@ -141,41 +240,55 @@ if (copyButton && copyStatus) {
 // ---------- contact form validation ----------
 const form = document.getElementById('contact-form');
 
+const nameProblem = (value) =>
+  value.trim().length >= 2 ? '' : 'Please tell me your name.';
+
+const emailProblem = (value) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? '' : 'That email address doesn\'t look right yet.';
+
+const messageProblem = (value) =>
+  value.trim().length >= 10 ? '' : 'Give me a few more words (10+ characters).';
+
+const formFields = [
+  { id: 'cf-name', problem: nameProblem },
+  { id: 'cf-email', problem: emailProblem },
+  { id: 'cf-message', problem: messageProblem }
+];
+
+// Writes the result of one check into the field's error span
+// and returns whether the field is okay.
+function validateField(input) {
+  const rule = formFields.find((field) => field.id === input.id);
+  const errorSpan = document.getElementById(input.getAttribute('aria-describedby'));
+  const problem = rule.problem(input.value);
+
+  errorSpan.textContent = problem;
+  input.classList.toggle('invalid', problem !== '');
+  return problem === '';
+}
+
 if (form) {
+  const inputs = formFields.map((field) => document.getElementById(field.id));
+
+  // real-time feedback: report as soon as a field is left,
+  // then clear the moment the visitor fixes it
+  inputs.forEach((input) => {
+    input.addEventListener('blur', () => validateField(input));
+    input.addEventListener('input', () => {
+      if (input.classList.contains('invalid')) {
+        validateField(input);
+      }
+    });
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const nameInput = document.getElementById('cf-name');
-    const emailInput = document.getElementById('cf-email');
-    const messageInput = document.getElementById('cf-message');
-    const nameError = document.getElementById('cf-name-error');
-    const emailError = document.getElementById('cf-email-error');
-    const messageError = document.getElementById('cf-message-error');
+    const results = inputs.map((input) => validateField(input));
 
-    let valid = true;
-
-    const check = (input, errorSpan, problem) => {
-      if (problem) {
-        errorSpan.textContent = problem;
-        input.classList.add('invalid');
-        valid = false;
-      } else {
-        errorSpan.textContent = '';
-        input.classList.remove('invalid');
-      }
-    };
-
-    check(nameInput, nameError,
-      nameInput.value.trim().length >= 2 ? '' : 'Please tell me your name.');
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    check(emailInput, emailError,
-      emailPattern.test(emailInput.value.trim()) ? '' : 'That email address doesn\'t look right yet.');
-
-    check(messageInput, messageError,
-      messageInput.value.trim().length >= 10 ? '' : 'Give me a few more words (10+ characters).');
-
-    if (!valid) {
+    if (!results.every(Boolean)) {
+      const firstInvalid = inputs.find((input) => input.classList.contains('invalid'));
+      firstInvalid.focus();
       return;
     }
 

@@ -1,9 +1,10 @@
 # Portfolio website — Shaban Aftab
 
 A hand-coded portfolio: HTML for structure, CSS for the visual style and
-responsiveness, JavaScript for the interactive parts (mobile menu, typing
-line in the hero, reveal-on-scroll, expandable project details, copy-email
-button, contact form validation).
+responsiveness, JavaScript for the interactive parts (mobile menu with a
+toggle function, smooth in-page scrolling, typing line in the hero,
+reveal-on-scroll, project filter, lightbox previews, expandable project
+details, copy-email button, contact form with live validation).
 
 ## Files
 
@@ -11,6 +12,7 @@ button, contact form validation).
 - `css/styles.css` — all styling, including the responsive breakpoints
 - `js/script.js` — the interactivity
 - `images/avatar.svg` — the illustrated avatar
+- `images/preview-*.svg` — the project previews shown in the lightbox
 
 ## Live site
 

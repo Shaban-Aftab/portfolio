@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <script src="js/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -33,7 +32,7 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" id="top">
       <p class="hero-kicker">Student developer / full-stack in progress</p>
       <h1 class="hero-name">
@@ -82,9 +81,14 @@
 
     <section id="projects" class="section">
       <h2 class="section-title">Projects</h2>
+      <div class="filter-bar" role="group" aria-label="Filter projects by type">
+        <button class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-chip" data-filter="csharp" aria-pressed="false">C# apps</button>
+        <button class="filter-chip" data-filter="web" aria-pressed="false">Web</button>
+      </div>
       <div class="card-grid">
 
-        <article class="card reveal">
+        <article class="card reveal" data-category="csharp">
           <div class="terminal">
             <div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">potted-leaf.cs</span></div>
             <pre class="term-body">&gt; add "calathea" ..... ok
@@ -98,6 +102,11 @@
           <ul class="tags">
             <li>C#</li><li>.NET</li><li>Lists</li><li>Validation</li>
           </ul>
+          <figure class="shot">
+            <button class="shot-trigger" data-full="images/preview-potted.svg" data-caption="The Potted Leaf - a run of the stock list with a reorder alert" aria-label="View a larger preview of The Potted Leaf">
+              <img src="images/preview-potted.svg" alt="Preview screenshot of The Potted Leaf stock list showing a reorder alert" width="400" height="225">
+            </button>
+          </figure>
           <button class="card-more" aria-expanded="false" aria-controls="p1-details">More about this project</button>
           <div class="card-details" id="p1-details" hidden>
             <p>Details I'm proud of: a duplicate-name guard, case-insensitive search, the reorder rule
@@ -105,7 +114,7 @@
           </div>
         </article>
 
-        <article class="card reveal">
+        <article class="card reveal" data-category="csharp">
           <div class="terminal">
             <div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">library.cs</span></div>
             <pre class="term-body">&gt; search "hobbit" .... found
@@ -119,6 +128,11 @@
           <ul class="tags">
             <li>C#</li><li>Methods</li><li>Loops</li><li>State</li>
           </ul>
+          <figure class="shot">
+            <button class="shot-trigger" data-full="images/preview-library.svg" data-caption="Library system - search, the 3-book limit and a check-in" aria-label="View a larger preview of the library management system">
+              <img src="images/preview-library.svg" alt="Preview screenshot of the library system showing a blocked checkout at the 3-book limit" width="400" height="225">
+            </button>
+          </figure>
           <button class="card-more" aria-expanded="false" aria-controls="p2-details">More about this project</button>
           <div class="card-details" id="p2-details" hidden>
             <p>Details I'm proud of: the borrow counter can never drift out of sync, a book that's out
@@ -126,7 +140,7 @@
           </div>
         </article>
 
-        <article class="card card--web reveal">
+        <article class="card card--web reveal" data-category="web">
           <div class="browser-mock">
             <div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">index.html</span></div>
             <div class="browser-body">
@@ -142,6 +156,11 @@
           <ul class="tags">
             <li>HTML5</li><li>CSS3</li><li>JavaScript</li>
           </ul>
+          <figure class="shot">
+            <button class="shot-trigger" data-full="images/preview-portfolio.svg" data-caption="This website - hero, projects and skills laid out as a wireframe" aria-label="View a larger preview of the portfolio layout">
+              <img src="images/preview-portfolio.svg" alt="Preview wireframe of this portfolio site's hero and project cards" width="400" height="225">
+            </button>
+          </figure>
           <button class="card-more" aria-expanded="false" aria-controls="p3-details">More about this project</button>
           <div class="card-details" id="p3-details" hidden>
             <p>Details I'm proud of: a skip link, alt text on every image, visible keyboard focus,
@@ -236,5 +255,15 @@
     </nav>
     <p class="footer-small">Designed and hand-coded by Shaban Aftab, <span id="year"></span>.</p>
   </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close image view">&times;</button>
+    <figure class="lightbox-panel">
+      <img id="lightbox-img" src="" alt="Enlarged project preview">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

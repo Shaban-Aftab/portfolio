@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Preview of the portfolio website layout">
+  <rect width="400" height="225" fill="#f6f1e7"/>
+  <rect x="14" y="14" width="372" height="197" fill="#fffdf8" stroke="#17130e" stroke-width="3"/>
+  <rect x="14" y="14" width="372" height="24" fill="#17130e"/>
+  <text x="28" y="31" font-family="Menlo, Consolas, monospace" font-size="11" fill="#f6f1e7">SA.</text>
+  <rect x="296" y="20" width="24" height="12" fill="#f6f1e7"/>
+  <rect x="326" y="20" width="24" height="12" fill="#f6f1e7"/>
+  <rect x="356" y="20" width="24" height="12" fill="#f6f1e7"/>
+  <rect x="30" y="52" width="150" height="14" fill="#17130e"/>
+  <rect x="30" y="72" width="110" height="14" fill="#f4502a"/>
+  <rect x="30" y="98" width="180" height="8" fill="#17130e" opacity="0.25"/>
+  <rect x="30" y="112" width="150" height="8" fill="#17130e" opacity="0.25"/>
+  <rect x="266" y="52" width="86" height="86" fill="#ffd23f" stroke="#17130e" stroke-width="3"/>
+  <rect x="30" y="140" width="106" height="52" fill="#fffdf8" stroke="#17130e" stroke-width="2"/>
+  <rect x="147" y="140" width="106" height="52" fill="#fffdf8" stroke="#17130e" stroke-width="2"/>
+  <rect x="264" y="140" width="106" height="52" fill="#fffdf8" stroke="#17130e" stroke-width="2"/>
+  <rect x="30" y="206" width="60" height="0" fill="none"/>
+</svg>
