@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Contact email: shabanaftab01@gmail.com -->
+  <title>Shaban Aftab — Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Shaban Aftab, a student developer building C# console applications and learning full-stack web development with HTML, CSS and JavaScript.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f4502a'/><text x='16' y='24' font-family='Arial, sans-serif' font-size='22' font-weight='900' text-anchor='middle' fill='%2316130f'>S</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Shaban Aftab — back to top of page">SA<span class="wordmark-dot">.</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-bar"></span>
+      <span class="nav-bar"></span>
+      <span class="nav-bar"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <p class="hero-kicker">Student developer / full-stack in progress</p>
+      <h1 class="hero-name">
+        <span class="hero-line-1">Shaban</span>
+        <span class="hero-line-2">Aftab<span class="name-dot">.</span></span>
+      </h1>
+      <p class="hero-type">
+        <span class="sr-only">I build C# console applications, web pages, and small tools with real rules.</span>
+        <span aria-hidden="true">I build&nbsp;<span id="typed"></span><span class="caret"></span></span>
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="#projects">See my projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>C#</span><span>Git &amp; GitHub</span><span>Accessibility</span><span>Responsive design</span><span>Problem solving</span>
+        </div>
+        <div class="ticker-group">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>C#</span><span>Git &amp; GitHub</span><span>Accessibility</span><span>Responsive design</span><span>Problem solving</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="about" class="section">
+      <h2 class="section-title">About me</h2>
+      <div class="about-grid reveal">
+        <img class="about-photo" src="images/avatar.svg" alt="Illustrated avatar of Shaban Aftab" width="280" height="280">
+        <div class="about-text">
+          <p>I'm a student developer at the start of my full-stack journey. Right now I'm deep in a
+          full-stack course: I've built two C# console applications &mdash; a stock tracker for a houseplant
+          shop and a library management system &mdash; and this page is my first proper web project.</p>
+          <p>I like small programs with real rules: stock thresholds, borrowing limits, input that refuses
+          to break no matter what you type at it. Next step is turning that console logic into web apps.</p>
+          <ul class="chips" aria-label="What I'm learning right now">
+            <li>DOM &amp; events</li>
+            <li>Forms &amp; validation</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="section-title">Projects</h2>
+      <div class="card-grid">
+
+        <article class="card reveal">
+          <div class="terminal">
+            <div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">potted-leaf.cs</span></div>
+            <pre class="term-body">&gt; add "calathea" ..... ok
+&gt; sell 5 ............. refused
+  only 2 in stock
+&gt; low stock report ... 2 items</pre>
+          </div>
+          <h3>The Potted Leaf &mdash; stock tracker</h3>
+          <p>A C# console app for a small houseplant shop: add plants, record sales and restocks,
+          reorder alerts, and validation that refuses to crash.</p>
+          <ul class="tags">
+            <li>C#</li><li>.NET</li><li>Lists</li><li>Validation</li>
+          </ul>
+          <button class="card-more" aria-expanded="false" aria-controls="p1-details">More about this project</button>
+          <div class="card-details" id="p1-details" hidden>
+            <p>Details I'm proud of: a duplicate-name guard, case-insensitive search, the reorder rule
+            in one named constant, and totals that always match hand-checked math.</p>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="terminal">
+            <div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">library.cs</span></div>
+            <pre class="term-body">&gt; search "hobbit" .... found
+&gt; checkout 4 ......... blocked
+  limit is 3 books
+&gt; check in ........... flag off</pre>
+          </div>
+          <h3>Library management system</h3>
+          <p>Search the collection by title, a strict 3-book borrowing limit, and check-out flags that
+          track exactly which books have left the building.</p>
+          <ul class="tags">
+            <li>C#</li><li>Methods</li><li>Loops</li><li>State</li>
+          </ul>
+          <button class="card-more" aria-expanded="false" aria-controls="p2-details">More about this project</button>
+          <div class="card-details" id="p2-details" hidden>
+            <p>Details I'm proud of: the borrow counter can never drift out of sync, a book that's out
+            can't be lent twice, and every message tells the user what to do next.</p>
+          </div>
+        </article>
+
+        <article class="card card--web reveal">
+          <div class="browser-mock">
+            <div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">index.html</span></div>
+            <div class="browser-body">
+              <p class="mono-note">you are here</p>
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+            </div>
+          </div>
+          <h3>This portfolio website</h3>
+          <p>Hand-coded with HTML, CSS and JavaScript &mdash; responsive, keyboard-friendly, no templates.
+          You're looking at it.</p>
+          <ul class="tags">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li>
+          </ul>
+          <button class="card-more" aria-expanded="false" aria-controls="p3-details">More about this project</button>
+          <div class="card-details" id="p3-details" hidden>
+            <p>Details I'm proud of: a skip link, alt text on every image, visible keyboard focus,
+            form validation with inline errors, and reduced-motion support.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Languages</h3>
+          <ul class="skill-tiles">
+            <li>C#</li>
+            <li>JavaScript</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Tools</h3>
+          <ul class="skill-tiles">
+            <li>Git &amp; GitHub</li>
+            <li>GitHub Pages</li>
+            <li>VS Code</li>
+            <li>.NET SDK</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Ways of working</h3>
+          <ul class="skill-tiles">
+            <li>Input validation</li>
+            <li>Accessibility basics</li>
+            <li>Responsive design</li>
+            <li>Debugging &amp; testing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-direct reveal">
+          <p>Fastest way to reach me is email &mdash; or use the form.</p>
+          <p class="email-line">
+            <span id="email-text">shabanaftab01@gmail.com</span>
+            <button id="copy-email" class="btn btn-ghost btn-small" aria-label="Copy email address to the clipboard">Copy email</button>
+          </p>
+          <p id="copy-status" class="copy-status" role="status"></p>
+          <p><a class="text-link" href="https://github.com/Shaban-Aftab" target="_blank" rel="noopener noreferrer">My GitHub</a></p>
+        </div>
+        <div class="form-wrap reveal">
+          <form id="contact-form" novalidate>
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" aria-describedby="cf-name-error">
+              <span class="field-error" id="cf-name-error"></span>
+            </div>
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" aria-describedby="cf-email-error">
+              <span class="field-error" id="cf-email-error"></span>
+            </div>
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" aria-describedby="cf-message-error"></textarea>
+              <span class="field-error" id="cf-message-error"></span>
+            </div>
+            <button class="btn btn-solid" type="submit">Send message</button>
+          </form>
+          <div id="form-success" class="form-success" hidden tabindex="-1">
+            <p><strong>Thanks!</strong> This demo form doesn't send email yet &mdash; write to me directly at
+            <span class="success-email">shabanaftab01@gmail.com</span> and I'll get back to you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-big">Let's build something</p>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="https://github.com/Shaban-Aftab" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="mailto:shabanaftab01@gmail.com">Email</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+    <p class="footer-small">Designed and hand-coded by Shaban Aftab, <span id="year"></span>.</p>
+  </footer>
+</body>
+</html>
