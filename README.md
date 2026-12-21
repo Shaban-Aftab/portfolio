@@ -92,8 +92,11 @@ Each featured project is one `<li class="project">` inside `<ol class="project-l
 ```
 
 - Keep the year and the short category in `.project-meta`.
-- Wrap the project title in a link to its public repo when one exists; the arrow is
-  drawn with the inline SVG above.
+- Wrap the project title in a link to its public repo (or live demo) when one exists;
+  the arrow is drawn with the inline SVG above.
+- For a project with a live demo, add a `.project-links` row under
+  `.project-stack` with `.btn.btn-solid.btn-small` for "Live demo" and
+  `.btn.btn-outline.btn-small` for "GitHub repo" (see the Nexus SaaS entry).
 - The four "More on GitHub" links below are in `.more-list`; update the URL and the
   `strong` / `em` text for each. The whole row is one link.
 - To add or remove a project, copy or delete the whole `<li>` block. No CSS changes
