@@ -40,7 +40,7 @@ portfolio/
 ├── index.html                  All page content and structure
 ├── css/styles.css              All styling, responsive rules, motion
 ├── js/main.js                  Nav, header state, active link, copy email
-├── Shaban_Aftab_Resume.pdf     Résumé (linked from header, hero and About)
+├── Shaban_Aftab_Resume.pdf     Resume (linked from header, hero and About)
 ├── certificates/               Certificate PDFs, linked from the Certificates section
 │   ├── ibm-rag-and-agentic-ai.pdf
 │   ├── foundations-of-coding-full-stack.pdf
@@ -129,11 +129,11 @@ two actions: **Verify** (the public Coursera URL) and **PDF** (file in
 3. Update the `sr-only` spans inside the links so screen readers hear the full
    certificate name.
 
-### Résumé
+### Resume
 
 Replace `Shaban_Aftab_Resume.pdf` with the new export (keep the same file name) and,
 if the size changes noticeably, update the `PDF, 132 KB` text in the About section.
-The résumé is linked from the header button, the hero button and the About button.
+The resume is linked from the header button, the hero button and the About button.
 
 ### Portrait and social image
 
