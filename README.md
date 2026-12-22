@@ -100,8 +100,8 @@ Each featured project is one `<li class="project">` inside `<ol class="project-l
 - The "More on GitHub" links below are in `.more-list`; update the URL and the
   `strong` / `em` text for each. The whole row is one link, and the list wraps into
   two columns on desktop and one on mobile.
-- CovGraph currently has no public live demo or repository link, so its title is plain
-  text and the card omits `.project-links`; add the buttons once the deploy is live.
+- CovGraph links to its live workbench at `https://covgraph.vercel.app/`; add a GitHub
+  repo button only once the repository is made public.
 - To add or remove a project, copy or delete the whole `<li>` block. No CSS changes
   are needed.
 
